@@ -5,16 +5,25 @@ export type TypographyVariant = 'h1' | 'h2' | 'h3' | 'body' | 'caption';
 
 @Component({
   selector: 'ui-typography',
-  standalone: true,
   imports: [CommonModule],
   template: `
-    <ng-container [ngSwitch]="variant()">
-      <h1 *ngSwitchCase="'h1'" [class]="classes()"><ng-content></ng-content></h1>
-      <h2 *ngSwitchCase="'h2'" [class]="classes()"><ng-content></ng-content></h2>
-      <h3 *ngSwitchCase="'h3'" [class]="classes()"><ng-content></ng-content></h3>
-      <p *ngSwitchCase="'body'" [class]="classes()"><ng-content></ng-content></p>
-      <span *ngSwitchCase="'caption'" [class]="classes()"><ng-content></ng-content></span>
-    </ng-container>
+    @switch (variant()) {
+      @case ('h1') {
+        <h1 [class]="classes()"><ng-content></ng-content></h1>
+      }
+      @case ('h2') {
+        <h2 [class]="classes()"><ng-content></ng-content></h2>
+      }
+      @case ('h3') {
+        <h3 [class]="classes()"><ng-content></ng-content></h3>
+      }
+      @case ('body') {
+        <p [class]="classes()"><ng-content></ng-content></p>
+      }
+      @case ('caption') {
+        <span [class]="classes()"><ng-content></ng-content></span>
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

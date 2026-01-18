@@ -7,11 +7,10 @@ import { UiBadgeComponent } from '../../ui/atoms/ui-badge/ui-badge.component';
 
 @Component({
   selector: 'app-course-player-page',
-  standalone: true,
   imports: [CommonModule, UiTypographyComponent, UiBadgeComponent],
   template: `
     <div class="max-w-5xl mx-auto">
-      <ng-container *ngIf="course(); else notFound">
+      @if (course()) {
         <!-- Video Player Section -->
         <div
           class="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl mb-8 relative group"
@@ -50,14 +49,12 @@ import { UiBadgeComponent } from '../../ui/atoms/ui-badge/ui-badge.component';
             </p>
           </div>
         </div>
-      </ng-container>
-
-      <ng-template #notFound>
+      } @else {
         <div class="text-center py-20">
           <ui-typography variant="h2">Course Not Found</ui-typography>
           <p class="text-slate-500 mt-2">The course you are looking for does not exist.</p>
         </div>
-      </ng-template>
+      }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

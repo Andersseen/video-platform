@@ -1,49 +1,62 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink } from '@angular/router';
-import { UiTypographyComponent } from '../../atoms/ui-typography/ui-typography.component';
 import { UiUserDropdownComponent } from '../../molecules/ui-user-dropdown/ui-user-dropdown.component';
+import { UiSidebarComponent } from '../../molecules/ui-sidebar/ui-sidebar.component';
 import { AuthStore } from '../../../core/auth/auth.store';
 
 @Component({
   selector: 'app-main-layout',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, UiTypographyComponent, UiUserDropdownComponent],
+  imports: [CommonModule, RouterOutlet, UiUserDropdownComponent, UiSidebarComponent],
   template: `
-    <div class="min-h-screen bg-slate-50 dark:bg-slate-900">
-      <!-- Navbar -->
-      <header
-        class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80"
-      >
-        <div class="container flex h-16 items-center justify-between mx-auto px-4 md:px-8">
-          <a routerLink="/" class="flex items-center gap-2">
-            <!-- Logo Icon could go here -->
-            <ui-typography variant="h3" class="text-primary-600">VideoPlatform</ui-typography>
-          </a>
+    <div class="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden">
+      <!-- Sidebar (Hidden on mobile for now, or simplified) -->
+      <ui-sidebar class="hidden md:flex w-64 shrink-0"></ui-sidebar>
 
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Topbar -->
+        <header
+          class="h-16 flex items-center justify-between px-4 md:px-8 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
+        >
+          <!-- Mobile Menu Dummy Trigger -->
+          <button class="md:hidden p-2 -ml-2 text-slate-500 hover:text-slate-700">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Spacer or Breadcrumb Area -->
+          <div class="flex-1"></div>
+
+          <!-- User Actions -->
           <div class="flex items-center gap-4">
-            <ng-container *ngIf="auth.isAuthenticated(); else loginBtn">
-              <ui-user-dropdown
-                [userName]="auth.user()?.email || 'User'"
-                [userEmail]="auth.user()?.email || ''"
-              ></ui-user-dropdown>
-            </ng-container>
-            <ng-template #loginBtn>
-              <a
-                routerLink="/login"
-                class="text-sm font-medium text-slate-700 hover:text-primary-600 dark:text-slate-300"
-              >
-                Sign In
-              </a>
-            </ng-template>
+            <ui-user-dropdown
+              [userName]="auth.user()?.email || 'User'"
+              [userEmail]="auth.user()?.email || ''"
+            />
           </div>
-        </div>
-      </header>
+        </header>
 
-      <!-- Main Content -->
-      <main class="container mx-auto px-4 py-8 md:px-8">
-        <router-outlet></router-outlet>
-      </main>
+        <!-- Scrollable Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8">
+          <div class="mx-auto max-w-6xl">
+            <router-outlet></router-outlet>
+          </div>
+        </main>
+      </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

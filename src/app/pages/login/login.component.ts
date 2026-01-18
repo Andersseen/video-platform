@@ -10,7 +10,6 @@ import { AuthStore } from '../../core/auth/auth.store';
 
 @Component({
   selector: 'app-login-page',
-  standalone: true,
   imports: [
     CommonModule,
     UiCardComponent,
@@ -74,7 +73,7 @@ export class LoginPageComponent {
     await this.auth.signIn(this.email(), this.password());
 
     if (this.auth.isAuthenticated()) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/app/dashboard']);
     }
   }
 }

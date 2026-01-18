@@ -6,7 +6,6 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'ui-button',
-  standalone: true,
   imports: [CommonModule],
   template: `
     <button
@@ -15,10 +14,11 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
       [class]="classes()"
       (click)="onClick.emit($event)"
     >
-      <span
-        *ngIf="loading()"
-        class="mr-2 animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full"
-      ></span>
+      @if (loading()) {
+        <span
+          class="mr-2 animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full"
+        ></span>
+      }
       <ng-content></ng-content>
     </button>
   `,

@@ -6,20 +6,18 @@ import { UiBadgeComponent } from '../../atoms/ui-badge/ui-badge.component';
 
 @Component({
   selector: 'ui-course-card',
-  standalone: true,
   imports: [CommonModule, UiCardComponent, UiButtonComponent, UiBadgeComponent],
   template: `
     <ui-card class="h-full flex flex-col p-0 overflow-hidden hover:shadow-md transition-shadow">
       <!-- Cover Image -->
       <div class="relative h-48 w-full bg-slate-200">
-        <img
-          *ngIf="coverImage()"
-          [src]="coverImage()"
-          alt="Course cover"
-          class="h-full w-full object-cover"
-        />
+        @if (coverImage()) {
+          <img [src]="coverImage()" alt="Course cover" class="h-full w-full object-cover" />
+        }
         <div class="absolute top-2 right-2">
-          <ui-badge *ngIf="status()" [variant]="statusVariant()">{{ status() }}</ui-badge>
+          @if (status()) {
+            <ui-badge [variant]="statusVariant()">{{ status() }}</ui-badge>
+          }
         </div>
       </div>
 

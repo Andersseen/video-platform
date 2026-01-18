@@ -5,38 +5,42 @@ export type AlertType = 'info' | 'success' | 'error';
 
 @Component({
   selector: 'ui-alert',
-  standalone: true,
   imports: [CommonModule],
   template: `
-    <div *ngIf="isVisible()" role="alert" [class]="classes()">
-      <div class="flex-1">
-        <h5 *ngIf="title()" class="mb-1 font-medium leading-none tracking-tight">{{ title() }}</h5>
-        <div class="text-sm [&_p]:leading-relaxed">
-          <ng-content></ng-content>
+    @if (isVisible()) {
+      <div role="alert" [class]="classes()">
+        <div class="flex-1">
+          @if (title()) {
+            <h5 class="mb-1 font-medium leading-none tracking-tight">{{ title() }}</h5>
+          }
+          <div class="text-sm [&_p]:leading-relaxed">
+            <ng-content></ng-content>
+          </div>
         </div>
+        @if (dismissible()) {
+          <button
+            (click)="dismiss()"
+            class="ml-4 -mt-1 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+          >
+            <span class="sr-only">Dismiss</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        }
       </div>
-      <button
-        *ngIf="dismissible()"
-        (click)="dismiss()"
-        class="ml-4 -mt-1 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
-      >
-        <span class="sr-only">Dismiss</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-    </div>
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

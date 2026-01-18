@@ -3,15 +3,25 @@ import { MainLayoutComponent } from './ui/templates/main-layout/main-layout.comp
 import { HomePageComponent } from './pages/home/home.component';
 import { LoginPageComponent } from './pages/login/login.component';
 import { CoursePlayerPageComponent } from './pages/course-player/course-player.component';
-
-export class AppRoutes extends MainLayoutComponent {} // Just a dirty hack for imports? No, just use export const routes
+import { MyCoursesPageComponent } from './pages/my-courses/my-courses.component';
+import { SettingsPageComponent } from './pages/settings/settings.component';
+import { LandingPageComponent } from './pages/landing/landing.component';
+import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
+    component: LandingPageComponent,
+  },
+  {
+    path: 'app',
     component: MainLayoutComponent,
+    canActivate: [authGuard],
     children: [
-      { path: '', component: HomePageComponent },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: HomePageComponent },
+      { path: 'courses', component: MyCoursesPageComponent },
+      { path: 'settings', component: SettingsPageComponent },
       { path: 'course/:id', component: CoursePlayerPageComponent },
     ],
   },

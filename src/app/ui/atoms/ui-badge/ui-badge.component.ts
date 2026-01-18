@@ -5,7 +5,6 @@ export type BadgeVariant = 'neutral' | 'success' | 'warning' | 'error' | 'brand'
 
 @Component({
   selector: 'ui-badge',
-  standalone: true,
   imports: [CommonModule],
   template: `
     <span [class]="classes()">
