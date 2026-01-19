@@ -27,6 +27,7 @@ export class AuthStore {
   readonly loading = computed(() => this.state().loading);
   readonly error = computed(() => this.state().error);
   readonly isAuthenticated = computed(() => !!this.state().user);
+  readonly isAdmin = computed(() => this.state().user?.email === 'admin@example.com');
 
   constructor(private supabase: SupabaseService) {
     this.init();
@@ -84,6 +85,33 @@ export class AuthStore {
       return;
     }
 
+    // Mock Main Admin Login
+    if (email === 'admin@example.com' && password === 'admin') {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      const mockAdmin = {
+        id: 'mock-admin-id',
+        app_metadata: {},
+        user_metadata: { full_name: 'Admin User' },
+        aud: 'authenticated',
+        created_at: new Date().toISOString(),
+        email: 'admin@example.com',
+      } as User;
+
+      this.updateState({
+        user: mockAdmin,
+        session: {
+          access_token: 'mock-admin-token',
+          refresh_token: 'mock-admin-refresh',
+          expires_in: 3600,
+          token_type: 'bearer',
+          user: mockAdmin,
+        } as Session,
+        loading: false,
+      });
+      return;
+    }
+
     // Real Supabase Login
     const { data, error } = await this.supabase.client.auth.signInWithPassword({
       email,
@@ -103,8 +131,8 @@ export class AuthStore {
 
   async signOut() {
     this.updateState({ loading: true });
-    // Check if it's the mock user
-    if (this.state().user?.id === 'mock-user-id') {
+    // Check if it's the mock user or admin
+    if (this.state().user?.id === 'mock-user-id' || this.state().user?.id === 'mock-admin-id') {
       this.updateState({ user: null, session: null, loading: false });
       return;
     }

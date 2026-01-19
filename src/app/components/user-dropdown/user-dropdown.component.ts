@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UiAvatarComponent } from '../../atoms/ui-avatar/ui-avatar.component';
+import { UiAvatarComponent } from '../../ui/ui-avatar/ui-avatar.component';
 
 @Component({
-  selector: 'ui-user-dropdown',
+  selector: 'app-user-dropdown',
   imports: [CommonModule, UiAvatarComponent],
   template: `
     <div class="relative inline-block text-left">
@@ -61,7 +61,7 @@ import { UiAvatarComponent } from '../../atoms/ui-avatar/ui-avatar.component';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UiUserDropdownComponent {
+export class UserDropdownComponent {
   userImage = input<string | null>(null);
   userName = input<string>('User');
   userEmail = input<string>('');

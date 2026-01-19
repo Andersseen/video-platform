@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { CourseService } from '../../core/services/course.service';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
-import { UiBadgeComponent } from '../../ui/atoms/ui-badge/ui-badge.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
+import { UiBadgeComponent } from '../../ui/ui-badge/ui-badge.component';
 
 @Component({
   selector: 'app-course-player-page',

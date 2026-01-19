@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
-import { UiCardComponent } from '../../ui/atoms/ui-card/ui-card.component';
-import { UiInputComponent } from '../../ui/atoms/ui-input/ui-input.component';
-import { UiButtonComponent } from '../../ui/atoms/ui-button/ui-button.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
+import { UiCardComponent } from '../../ui/ui-card/ui-card.component';
+import { UiInputComponent } from '../../ui/ui-input/ui-input.component';
+import { UiButtonComponent } from '../../ui/ui-button/ui-button.component';
 
 @Component({
   selector: 'app-settings-page',
