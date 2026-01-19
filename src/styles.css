@@ -1,25 +1,72 @@
 @import 'tailwindcss';
 
+:root {
+  /* Brand - Violet/Indigo (Premium feel) */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  /* Surfaces & Text - Light Theme Default */
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #020617;
+}
+
+/* Dark Mode Overrides if needed, mostly handled by utility classes like dark:bg-slate-900 
+   but we can define semantic variables for consistency */
+
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
 
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
+  /* Map our CSS variables to Tailwind colors */
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+  --color-primary-950: var(--color-primary-950);
 
-  --color-surface: #ffffff;
-  --color-surface-dim: #f8fafc;
-  --color-surface-border: #e2e8f0;
+  /* Use Slate as default gray/surface */
+  --color-slate-50: var(--color-surface-50);
+  --color-slate-100: var(--color-surface-100);
+  --color-slate-200: var(--color-surface-200);
+  --color-slate-300: var(--color-surface-300);
+  --color-slate-400: var(--color-surface-400);
+  --color-slate-500: var(--color-surface-500);
+  --color-slate-600: var(--color-surface-600);
+  --color-slate-700: var(--color-surface-700);
+  --color-slate-800: var(--color-surface-800);
+  --color-slate-900: var(--color-surface-900);
+  --color-slate-950: var(--color-surface-950);
 }
 
 body {
   font-family: var(--font-sans);
   @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Dark mode base styles */
+.dark body {
+  @apply bg-slate-950 text-slate-50;
 }
