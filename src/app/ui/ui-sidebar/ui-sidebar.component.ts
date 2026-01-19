@@ -7,13 +7,13 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     <aside
-      class="flex flex-col h-full border-r border-surface-200 bg-surface dark:border-surface-800 dark:bg-surface-950 transition-colors duration-200"
-      [class.w-64]="!collapsed()"
+      class="flex flex-col h-full border-r border-border bg-surface transition-all duration-300 ease-in-out"
+      [class.w-72]="!collapsed()"
       [class.w-20]="collapsed()"
     >
       <!-- Header / Logo Area -->
       <div
-        class="h-16 flex items-center px-6 border-b border-surface-200 dark:border-surface-800 shrink-0"
+        class="h-16 flex items-center px-6 border-b border-border shrink-0 overflow-hidden whitespace-nowrap"
       >
         <ng-content select="[header]"></ng-content>
       </div>
@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
       </div>
 
       <!-- Footer -->
-      <div class="p-4 border-t border-surface-200 dark:border-surface-800 shrink-0">
+      <div class="p-4 border-t border-border shrink-0 overflow-hidden whitespace-nowrap">
         <ng-content select="[footer]"></ng-content>
       </div>
     </aside>
@@ -42,14 +42,21 @@ export class UiSidebarComponent {
   template: `
     <a
       [class]="
-        'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ' +
+        'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ' +
         (active()
-          ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/50 dark:text-primary-400'
-          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-50')
+          ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300'
+          : 'text-muted-foreground hover:bg-muted hover:text-foreground')
       "
     >
-      <ng-content select="[icon]"></ng-content>
-      <span [class.hidden]="collapsed()">
+      <div class="shrink-0 flex items-center justify-center w-6 h-6">
+        <ng-content select="[icon]"></ng-content>
+      </div>
+      <span
+        class="transition-opacity duration-200"
+        [class.opacity-0]="collapsed()"
+        [class.w-0]="collapsed()"
+        [class.hidden]="collapsed()"
+      >
         <ng-content></ng-content>
       </span>
     </a>
@@ -59,5 +66,4 @@ export class UiSidebarComponent {
 export class UiSidebarItemComponent {
   active = input<boolean>(false);
   collapsed = input<boolean>(false);
-  // RouterLink logic could be integrated or handled by usage wrapping
 }

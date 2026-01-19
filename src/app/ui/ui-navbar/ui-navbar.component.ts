@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     <header
-      class="h-16 flex items-center justify-between px-4 md:px-8 border-b border-surface-200 bg-surface dark:border-surface-800 dark:bg-surface-950 sticky top-0 z-40 transition-colors duration-200"
+      class="h-16 flex items-center justify-between px-4 md:px-8 border-b border-border bg-background/80 backdrop-blur sticky top-0 z-40 transition-colors duration-200"
     >
       <!-- Brand / Left -->
       <div class="flex items-center gap-4">

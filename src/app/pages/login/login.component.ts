@@ -21,10 +21,10 @@ import { AuthStore } from '../../core/auth/auth.store';
   template: `
     <div class="flex min-h-[80vh] items-center justify-center">
       <div class="w-full max-w-md p-4">
-        <ui-card class="bg-white dark:bg-slate-900 border-none shadow-xl">
+        <ui-card class="bg-surface border-border shadow-xl">
           <div class="mb-6 text-center">
             <ui-typography variant="h2" class="mb-2">Welcome Back</ui-typography>
-            <p class="text-slate-500 text-sm">Sign in to your account to continue</p>
+            <p class="text-muted-foreground text-sm">Sign in to your account to continue</p>
           </div>
 
           <form (submit)="onSubmit($event)" class="space-y-4">
@@ -49,7 +49,7 @@ import { AuthStore } from '../../core/auth/auth.store';
             <ui-button type="submit" class="w-full" [loading]="auth.loading()"> Sign In </ui-button>
           </form>
 
-          <div class="mt-4 text-center text-xs text-slate-400">
+          <div class="mt-4 text-center text-xs text-muted-foreground/80">
             <p>Test User: <strong>test@example.com</strong></p>
             <p>Password: <strong>password</strong></p>
           </div>

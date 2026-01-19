@@ -12,30 +12,22 @@ import { CourseCardComponent } from '../../components/course-card/course-card.co
     <div class="space-y-8">
       <div class="flex flex-col gap-2">
         <ui-typography variant="h1">Dashboard</ui-typography>
-        <p class="text-slate-500 dark:text-slate-400">
-          Welcome back! Here is your activity overview.
-        </p>
+        <p class="text-muted-foreground">Welcome back! Here is your activity overview.</p>
       </div>
 
       <!-- Stats / Overview Widgets -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"
-        >
-          <p class="text-sm font-medium text-slate-500 mb-2">Hours Learned</p>
-          <p class="text-3xl font-bold text-slate-900 dark:text-white">12.5h</p>
+        <div class="bg-surface p-6 rounded-xl border border-border shadow-sm">
+          <p class="text-sm font-medium text-muted-foreground mb-2">Hours Learned</p>
+          <p class="text-3xl font-bold text-foreground">12.5h</p>
         </div>
-        <div
-          class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"
-        >
-          <p class="text-sm font-medium text-slate-500 mb-2">Courses Completed</p>
-          <p class="text-3xl font-bold text-slate-900 dark:text-white">2</p>
+        <div class="bg-surface p-6 rounded-xl border border-border shadow-sm">
+          <p class="text-sm font-medium text-muted-foreground mb-2">Courses Completed</p>
+          <p class="text-3xl font-bold text-foreground">2</p>
         </div>
-        <div
-          class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"
-        >
-          <p class="text-sm font-medium text-slate-500 mb-2">Certificates</p>
-          <p class="text-3xl font-bold text-slate-900 dark:text-white">1</p>
+        <div class="bg-surface p-6 rounded-xl border border-border shadow-sm">
+          <p class="text-sm font-medium text-muted-foreground mb-2">Certificates</p>
+          <p class="text-3xl font-bold text-foreground">1</p>
         </div>
       </div>
 

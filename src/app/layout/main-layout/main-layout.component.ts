@@ -21,10 +21,10 @@ import { UiButtonComponent } from '../../ui/ui-button/ui-button.component'; // E
   ],
   template: `
     <div
-      class="flex h-screen bg-surface-50 dark:bg-surface-900 overflow-hidden transition-colors duration-200"
+      class="flex h-screen bg-surface-dim dark:bg-background overflow-hidden transition-colors duration-200"
     >
       <!-- Sidebar (Hidden on mobile for now, or simplified) -->
-      <app-sidebar class="hidden md:flex w-64 shrink-0"></app-sidebar>
+      <app-sidebar class="hidden md:flex shrink-0 transition-all duration-300"></app-sidebar>
 
       <!-- Main Content Area -->
       <div class="flex-1 flex flex-col min-w-0">
@@ -32,7 +32,7 @@ import { UiButtonComponent } from '../../ui/ui-button/ui-button.component'; // E
           <!-- Brand / Left (Mobile Menu) -->
           <div brand class="flex items-center gap-2">
             <button
-              class="md:hidden p-2 -ml-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              class="md:hidden p-2 -ml-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               <ui-icon name="menu" [size]="24" />
             </button>
@@ -44,7 +44,7 @@ import { UiButtonComponent } from '../../ui/ui-button/ui-button.component'; // E
             <!-- Theme Toggle -->
             <button
               (click)="themeService.toggleTheme()"
-              class="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors"
+              class="p-2 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               [title]="
                 themeService.theme() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'
               "
