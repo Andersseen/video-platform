@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CourseService } from '../../core/services/course.service';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
-import { UiCourseCardComponent } from '../../ui/molecules/ui-course-card/ui-course-card.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
+import { CourseCardComponent } from '../../components/course-card/course-card.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [CommonModule, RouterLink, UiTypographyComponent, UiCourseCardComponent],
+  imports: [CommonModule, RouterLink, UiTypographyComponent, CourseCardComponent],
   template: `
     <div class="space-y-8">
       <div class="flex flex-col gap-2">
@@ -44,13 +44,7 @@ import { UiCourseCardComponent } from '../../ui/molecules/ui-course-card/ui-cour
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           @for (course of courses().slice(0, 2); track course.id) {
             <a [routerLink]="['/app/course', course.id]" class="block h-full">
-              <ui-course-card
-                [title]="course.title"
-                [description]="course.description"
-                [coverImage]="course.coverImage"
-                [price]="course.price"
-                [status]="course.status"
-              ></ui-course-card>
+              <app-course-card [course]="course"></app-course-card>
             </a>
           }
         </div>

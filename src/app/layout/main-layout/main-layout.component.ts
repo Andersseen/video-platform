@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink } from '@angular/router';
-import { UiUserDropdownComponent } from '../../molecules/ui-user-dropdown/ui-user-dropdown.component';
-import { UiSidebarComponent } from '../../molecules/ui-sidebar/ui-sidebar.component';
-import { AuthStore } from '../../../core/auth/auth.store';
+import { UserDropdownComponent } from '../../components/user-dropdown/user-dropdown.component';
+import { SidebarComponent } from '../../components/sidebar/sidebar.component';
+import { AuthStore } from '../../core/auth/auth.store';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [CommonModule, RouterOutlet, UiUserDropdownComponent, UiSidebarComponent],
+  imports: [CommonModule, RouterOutlet, UserDropdownComponent, SidebarComponent],
   template: `
     <div class="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden">
       <!-- Sidebar (Hidden on mobile for now, or simplified) -->
-      <ui-sidebar class="hidden md:flex w-64 shrink-0"></ui-sidebar>
+      <app-sidebar class="hidden md:flex w-64 shrink-0"></app-sidebar>
 
       <!-- Main Content Area -->
       <div class="flex-1 flex flex-col min-w-0">
@@ -43,7 +43,7 @@ import { AuthStore } from '../../../core/auth/auth.store';
 
           <!-- User Actions -->
           <div class="flex items-center gap-4">
-            <ui-user-dropdown
+            <app-user-dropdown
               [userName]="auth.user()?.email || 'User'"
               [userEmail]="auth.user()?.email || ''"
             />

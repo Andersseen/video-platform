@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { UiCardComponent } from '../../ui/atoms/ui-card/ui-card.component';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
-import { UiInputComponent } from '../../ui/atoms/ui-input/ui-input.component';
-import { UiButtonComponent } from '../../ui/atoms/ui-button/ui-button.component';
-import { UiAlertComponent } from '../../ui/molecules/ui-alert/ui-alert.component';
+import { UiCardComponent } from '../../ui/ui-card/ui-card.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
+import { UiInputComponent } from '../../ui/ui-input/ui-input.component';
+import { UiButtonComponent } from '../../ui/ui-button/ui-button.component';
+import { UiAlertComponent } from '../../ui/ui-alert/ui-alert.component';
 import { AuthStore } from '../../core/auth/auth.store';
 
 @Component({

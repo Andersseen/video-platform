@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { UiButtonComponent } from '../../ui/atoms/ui-button/ui-button.component';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
+import { UiButtonComponent } from '../../ui/ui-button/ui-button.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
 
 @Component({
   selector: 'app-landing-page',

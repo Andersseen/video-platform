@@ -70,4 +70,14 @@ export class CourseService {
   getCourse(id: string) {
     return this.courses().find((c) => c.id === id);
   }
+
+  deleteCourse(id: string) {
+    this.courses.update((courses) => courses.filter((c) => c.id !== id));
+  }
+
+  updateCourse(updatedCourse: Course) {
+    this.courses.update((courses) =>
+      courses.map((c) => (c.id === updatedCourse.id ? updatedCourse : c)),
+    );
+  }
 }

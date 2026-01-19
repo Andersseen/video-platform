@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { UiTypographyComponent } from '../../ui/atoms/ui-typography/ui-typography.component';
-import { UiCourseCardComponent } from '../../ui/molecules/ui-course-card/ui-course-card.component';
+import { UiTypographyComponent } from '../../ui/ui-typography/ui-typography.component';
+import { CourseCardComponent } from '../../components/course-card/course-card.component';
 import { CourseService } from '../../core/services/course.service';
 
 @Component({
   selector: 'app-my-courses-page',
-  imports: [CommonModule, RouterLink, UiTypographyComponent, UiCourseCardComponent],
+  imports: [CommonModule, RouterLink, UiTypographyComponent, CourseCardComponent],
   template: `
     <div class="space-y-8">
       <div class="flex flex-col gap-2">
@@ -19,13 +19,7 @@ import { CourseService } from '../../core/services/course.service';
         <!-- MOCK Enrolled Data (Just showing all for demo) -->
         @for (course of courses(); track course.id) {
           <a [routerLink]="['/course', course.id]" class="block h-full">
-            <ui-course-card
-              [title]="course.title"
-              [description]="course.description"
-              [coverImage]="course.coverImage"
-              [price]="course.price"
-              [status]="'In Progress'"
-            ></ui-course-card>
+            <app-course-card [course]="course"></app-course-card>
           </a>
         }
       </div>

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthStore } from '../../core/auth/auth.store';
 
 @Component({
-  selector: 'ui-sidebar',
+  selector: 'app-sidebar',
   imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
     <aside
@@ -20,7 +21,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           [routerLinkActiveOptions]="{ exact: true }"
           class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
-          <!-- Home Icon (inline SVG for now or use Lucide if installed) -->
+          <!-- Home Icon -->
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -58,6 +59,44 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           </svg>
           My Courses
         </a>
+
+        <!-- Admin Section -->
+        @if (auth.isAdmin()) {
+          <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+            <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              Admin
+            </p>
+            <a
+              routerLink="/app/admin"
+              routerLinkActive="bg-primary-50 text-primary-600 dark:bg-primary-900/10 dark:text-primary-400"
+              class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+                <path d="M8 14h.01" />
+                <path d="M12 14h.01" />
+                <path d="M16 14h.01" />
+                <path d="M8 18h.01" />
+                <path d="M12 18h.01" />
+                <path d="M16 18h.01" />
+              </svg>
+              Admin Dashboard
+            </a>
+          </div>
+        }
 
         <a
           routerLink="/app/settings"
@@ -101,4 +140,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UiSidebarComponent {}
+export class SidebarComponent {
+  auth = inject(AuthStore);
+}
